@@ -424,7 +424,7 @@ main{position:relative;z-index:0}
 .phr.phr-c{width:100vw;max-width:none;margin-left:calc(var(--c)*-1)}
 .phr.phr-c .phr-strip{transform:translateX(calc((100vw - var(--sw))/2 - (var(--k,0) + 1)*(var(--sw) + var(--c)*.5)))}
 }
-</style><style id="direct">.rv{opacity:1!important;transform:none!important;transition:none!important}</style></head>
+</style><style id="direct">.rv{opacity:1!important;transform:none!important;transition:none!important}</style><style id="plan100">.sa-fig[data-pad] img:not(.crop){object-fit:contain}</style></head>
 <body>
 <div id="xh" aria-hidden="true"><i></i><i></i></div>
 <header id="hd">
@@ -901,7 +901,7 @@ return out}
 function cadrer(img,box){
 const k=img._crop;if(!k)return;
 const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
-const sc=Math.max(W/k.w,H/k.h);
+const sc=img._contain?Math.min(W/k.w,H/k.h):Math.max(W/k.w,H/k.h);
 img.style.width=k.nw*sc+"px";img.style.height=k.nh*sc+"px";
 img.style.left=(-k.x*sc-(k.w*sc-W)/2)+"px";img.style.top=(-k.y*sc-(k.h*sc-H)/2)+"px"}
 const poser=(img,tr)=>{if(tr.crop){img._crop=tr.crop;img.classList.add("crop")}};
@@ -969,8 +969,8 @@ go(0);if(done)done()}
 async function figures(src,scope,done){
 await Promise.all(qa(".sa-fig",scope||document).map(async f=>{
 const h=await src.photo(f.dataset.n);if(!h||!f.isConnected)return;
-const tr=f.hasAttribute("data-soft")?{ratio:h.im.naturalWidth/h.im.naturalHeight,crop:null}:mesurer(h),im=newImg(h.src,f.dataset.alt);
-poser(im,tr);f.appendChild(im);f.dataset.r=tr.ratio;f.classList.add("has");if(done)done()}))}
+const tr=f.hasAttribute("data-soft")?{ratio:h.im.naturalWidth/h.im.naturalHeight,crop:null}:mesurer(h,f.hasAttribute("data-pad")),im=newImg(h.src,f.dataset.alt);
+poser(im,tr);if(f.hasAttribute("data-pad"))im._contain=1;f.appendChild(im);f.dataset.r=tr.ratio;f.classList.add("has");if(done)done()}))}
 
 async function pages(dir,pre){
 const first=await firstHit(EXT.map(x=>dir+pre+1+"."+x));if(!first)return[];
@@ -1047,7 +1047,7 @@ const PAN_ROWS=6,BOOK_MAX_ROWS=12;
 
 function view(p){
 const L=ALT[lang];
-const fig=(k,cols,cls="")=>`<figure class="sa-fig ${cls}" data-n="${NAMES[k]}" data-cols="${cols}" data-alt="${L[k]}"></figure>`;
+const fig=(k,cols,cls="")=>`<figure class="sa-fig ${cls}"${k==="plans100"?" data-pad":""} data-n="${NAMES[k]}" data-cols="${cols}" data-alt="${L[k]}"></figure>`;
 return PG.header(p,p.sa)+`
 <div class="sa-body">
 ${fig("plan200",19)}
