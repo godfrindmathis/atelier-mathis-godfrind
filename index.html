@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
+<script>if(matchMedia("(max-width:700px)").matches)document.documentElement.dataset.theme="dark"</script>
 <title>AMG – Architecture Mathis Godfrind</title>
 <meta name="description" content="Portfolio d’architecture de Mathis Godfrind – étudiant en Master 2 architecture, Université de Liège.">
 <meta property="og:type" content="website">
@@ -387,6 +388,8 @@ dd{margin:0}
 .rs .r-photos .sl.on{opacity:1;transform:none}
 .rs .r-photos .sl.on+.sl{opacity:.4;transform:translateX(calc(100% + var(--c)*.4))}
 .rs .r-photos .sl:has(+.sl.on){opacity:.4;transform:translateX(calc(-100% - var(--c)*.4))}
+#bTheme,.ctl span{display:none!important}
+#sa-car .sa-car-strip{transition:none}
 }
 @media (max-width:520px){
 .grid.g2{grid-template-columns:repeat(2,calc(var(--c)*6));gap:var(--c) calc(var(--c)*2)}
@@ -902,9 +905,9 @@ pv.onclick=e=>{e.stopPropagation();go(k-1)};nx.onclick=e=>{e.stopPropagation();g
 q(".sa-car-win",el).onclick=()=>go(k+1);
 el.onmouseenter=()=>{HOV=el};el.onmouseleave=()=>{if(HOV===el)HOV=null};
 el.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){go(k+1);e.preventDefault()}else if(e.key==="ArrowLeft"){go(k-1);e.preventDefault()}});
-let sx=null;
+let sx=null;const noSwipe=el.id==="sa-car";
 el.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
-el.addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>40)go(k+(d<0?1:-1))});
+el.addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(noSwipe&&mob())return;if(Math.abs(d)>40)go(k+(d<0?1:-1))});
 let acc=0,locked=false,idle=0;
 el.addEventListener("wheel",e=>{
 if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.2)return;
@@ -1265,6 +1268,7 @@ function SS(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===nu
 bT.onclick=function(){var n=curTheme()==="dark"?"light":"dark",sys=mq.matches?"dark":"light";if(n===sys){delete document.documentElement.dataset.theme;SS("theme",null)}else{document.documentElement.dataset.theme=n;SS("theme",n)}labels()};
 mq.addEventListener&&mq.addEventListener("change",labels);
 LS("theme",null);if(SS("theme"))document.documentElement.dataset.theme=SS("theme");
+if(matchMedia("(max-width:700px)").matches)document.documentElement.dataset.theme="dark";
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){
 var xh=document.getElementById("xh");document.documentElement.classList.add("xh-on");
 addEventListener("mousemove",function(e){
