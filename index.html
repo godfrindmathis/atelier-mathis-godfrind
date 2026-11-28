@@ -445,25 +445,31 @@ body{width:calc(var(--c)*var(--n));box-sizing:border-box}
 }
 </style>
 <style id="tap-hint">
-.cap-go{display:none}
+.cap-go,.cap-yr{display:none}
 .tile{-webkit-tap-highlight-color:transparent}
 .cap-a{display:flex;justify-content:space-between;gap:1em;width:100%;height:100%;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.cap-a>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap-go{flex:none;white-space:nowrap}
 @media (hover:hover){
 .fig:has(.cap-a:hover) .tile .im.b{opacity:1}
 .fig:has(.cap-a:hover) .tile .im.a{opacity:0}
 .cap-a:hover span:first-child{color:var(--blue)}
 }
 @media (hover:none),(max-width:700px){
-:root[data-sec="projets"] .cap-m,:root[data-sec="workshop"] .cap-m{display:none}
-:root[data-sec="projets"] .cap-go,:root[data-sec="workshop"] .cap-go{display:inline;color:var(--blue)}
-:root[data-sec="projets"] .tile::after,:root[data-sec="workshop"] .tile::after{content:"";position:absolute;right:calc(var(--c)*.5);bottom:calc(var(--c)*.5);width:var(--c);height:var(--c);border-radius:50%;background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/54% no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:2;pointer-events:none;transition:transform .15s ease,background-color .15s ease}
-:root[data-sec="projets"] .tile:active .im,:root[data-sec="workshop"] .tile:active .im,:root[data-sec="projets"] .fig:has(.cap-a:active) .tile .im,:root[data-sec="workshop"] .fig:has(.cap-a:active) .tile .im{filter:brightness(.78);transition:filter .12s ease .06s}
-:root[data-sec="projets"] .tile:active::after,:root[data-sec="workshop"] .tile:active::after,:root[data-sec="projets"] .fig:has(.cap-a:active) .tile::after,:root[data-sec="workshop"] .fig:has(.cap-a:active) .tile::after{transform:scale(.88);background-color:#fff}
-:root[data-sec="projets"] .fig:has(.cap-a:hover) .tile .im.b,:root[data-sec="workshop"] .fig:has(.cap-a:hover) .tile .im.b{opacity:0}
-:root[data-sec="projets"] .fig:has(.cap-a:hover) .tile .im.a,:root[data-sec="workshop"] .fig:has(.cap-a:hover) .tile .im.a{opacity:1}
+:root[data-sec="projets"] .cap-m,:root[data-sec="workshop"] .cap-m,:root[data-sec="photos"] .cap-m{display:none}
+:root[data-sec="projets"] .cap-go,:root[data-sec="workshop"] .cap-go,:root[data-sec="photos"] .cap-go{display:inline;color:var(--blue)}
+:root[data-sec="projets"] .cap-yr,:root[data-sec="workshop"] .cap-yr,:root[data-sec="photos"] .cap-yr{display:inline}
+:root[data-sec="projets"] .tile::after,:root[data-sec="workshop"] .tile::after,:root[data-sec="photos"] .tile::after{content:"";position:absolute;right:calc(var(--c)*.5);bottom:calc(var(--c)*.5);width:var(--c);height:var(--c);border-radius:50%;background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/54% no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:2;pointer-events:none;transition:transform .15s ease,background-color .15s ease}
+:root[data-sec="projets"] .tile:active .im,:root[data-sec="workshop"] .tile:active .im,:root[data-sec="photos"] .tile:active .im,:root[data-sec="projets"] .fig:has(.cap-a:active) .tile .im,:root[data-sec="workshop"] .fig:has(.cap-a:active) .tile .im,:root[data-sec="photos"] .fig:has(.cap-a:active) .tile .im{filter:brightness(.78);transition:filter .12s ease .06s}
+:root[data-sec="projets"] .tile:active::after,:root[data-sec="workshop"] .tile:active::after,:root[data-sec="photos"] .tile:active::after,:root[data-sec="projets"] .fig:has(.cap-a:active) .tile::after,:root[data-sec="workshop"] .fig:has(.cap-a:active) .tile::after,:root[data-sec="photos"] .fig:has(.cap-a:active) .tile::after{transform:scale(.88);background-color:#fff}
+:root[data-sec="projets"] .fig:has(.cap-a:hover) .tile .im.b,:root[data-sec="workshop"] .fig:has(.cap-a:hover) .tile .im.b,:root[data-sec="photos"] .fig:has(.cap-a:hover) .tile .im.b{opacity:0}
+:root[data-sec="projets"] .fig:has(.cap-a:hover) .tile .im.a,:root[data-sec="workshop"] .fig:has(.cap-a:hover) .tile .im.a,:root[data-sec="photos"] .fig:has(.cap-a:hover) .tile .im.a{opacity:1}
 }
-</style>
-</head>
+@media (max-width:520px){
+:root[data-sec="photos"] .cap-a{flex-direction:column;justify-content:flex-start;gap:0}
+:root[data-sec="photos"] .cap-a>span:not(.cap-m){display:block;line-height:calc(var(--c) - 2px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+</style></head>
 <body>
 <div id="xh" aria-hidden="true"><i></i><i></i></div>
 <header id="hd">
@@ -674,10 +680,10 @@ ressources:[P("Ressource1","Ressource – titre","Resource – title",""),P("Res
 photos:[P("Photo1","Photo – légende","Photo – caption",""),P("Photo2","Photo – légende","Photo – caption",""),P("Photo3","Photo – légende","Photo – caption",""),P("Photo4","Photo – légende","Photo – caption","")]};
 var SECS=["projets","workshop","ressources","photos"];
 var UI={
-fr:{go:"Voir le projet →",sub:"Étudiant en Master 2 architecture",uni:"Université de Liège, Belgique",projets:"projets",workshop:"workshop",ressources:"ressources",photos:"photos",contact:"contact",
+fr:{go:"Voir le projet →",more:"Voir la suite →",sub:"Étudiant en Master 2 architecture",uni:"Université de Liège, Belgique",projets:"projets",workshop:"workshop",ressources:"ressources",photos:"photos",contact:"contact",
 scale:"éch.",fig:"fig.",plan:"plan",section:"coupe",year:"Année",place:"Lieu",area:"Surface",prog:"Programme",mat:"Matériaux",studio:"Atelier",wk:"Workshop",authors:"Auteurs",prev:"Précédent",next:"Suivant",
 plan200:"Plan d’implantation 1/200",plansAlt:"Plans",techAlt:"Coupes techniques",cutAlt:"Coupes",elevAlt:"Élévations",photoAlt:"Photos de la maquette",page:"page",facB:"Façade avant",facA:"Façade après",maqAlt:"Maquette",axoAlt:"Axonométrie",schAlt:"Schéma",freAlt:"Fresque",wkAlt:"Kioske – photo d’ouverture",wkPh:"Kioske – photos",wkBook:"Mode d’emploi",vidMont:"Montage – time-lapse",vidDemo:"Démontage – time-lapse",play:"Lancer la vidéo",pause:"Mettre en pause",reveal:"Révéler la façade après : faire glisser",cintro:"Pour toute question ou prise de contact :",cmail:"E-mail",ctel:"Téléphone",toLight:"Clair",toDark:"Sombre",other:"EN",altLang:"Switch to English",altTheme:"Changer de thème"},
-en:{go:"View project →",sub:"Master’s student in architecture",uni:"University of Liège, Belgium",projets:"projects",workshop:"workshop",ressources:"resources",photos:"photos",contact:"contact",
+en:{go:"View project →",more:"See more →",sub:"Master’s student in architecture",uni:"University of Liège, Belgium",projets:"projects",workshop:"workshop",ressources:"resources",photos:"photos",contact:"contact",
 scale:"scale",fig:"fig.",plan:"plan",section:"section",year:"Year",place:"Location",area:"Area",prog:"Programme",mat:"Materials",studio:"Studio",wk:"Workshop",authors:"Authors",prev:"Previous",next:"Next",
 plan200:"Site plan 1:200",plansAlt:"Plans",techAlt:"Technical sections",cutAlt:"Sections",elevAlt:"Elevations",photoAlt:"Model photographs",page:"page",facB:"Façade before",facA:"Façade after",maqAlt:"Model",axoAlt:"Axonometric drawing",schAlt:"Diagram",freAlt:"Frieze",wkAlt:"Kiosk – opening photograph",wkPh:"Kiosk – photographs",wkBook:"User manual",vidMont:"Assembly – time-lapse",vidDemo:"Disassembly – time-lapse",play:"Play video",pause:"Pause video",reveal:"Reveal the façade after: drag",cintro:"For any question or to get in touch:",cmail:"Email",ctel:"Phone",toLight:"Light",toDark:"Dark",other:"FR",altLang:"Passer en français",altTheme:"Change theme"}};
 function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
@@ -699,7 +705,7 @@ function layer(src,alt,seed){return src?'<img src="'+src+'" alt="'+alt+'" decodi
 var ALL=[];SECS.forEach(function(k){DATA[k].forEach(function(p,i){p.sec=k;p.n=i+1;p.seed=ALL.length*3+1;ALL.push(p)})});
 function fig(p){
 var d=tx(p.d),sh=tx(p.sh)||d;
-return '<figure class="fig rv" style="--d:'+((p.n-1)%4*70)+'ms"><a class="tile" href="#p/'+p.id+'" aria-label="'+d+'"><div class="im a">'+layer(p.img,d,p.seed)+'</div><div class="im b">'+layer(p.img2||p.img,d,p.img2?p.seed+1:p.seed+100)+'</div><span class="txt">'+lab(p)+'<br>'+sh+'</span></a><figcaption class="cap"><a class="cap-a" href="#p/'+p.id+'" tabindex="-1" aria-hidden="true"><span>'+lab(p)+'</span><span class="cap-m">'+meta(p)+'</span><span class="cap-go">'+t("go")+'</span></a></figcaption></figure>'}
+return '<figure class="fig rv" style="--d:'+((p.n-1)%4*70)+'ms"><a class="tile" href="#p/'+p.id+'" aria-label="'+d+'"><div class="im a">'+layer(p.img,d,p.seed)+'</div><div class="im b">'+layer(p.img2||p.img,d,p.img2?p.seed+1:p.seed+100)+'</div><span class="txt">'+lab(p)+'<br>'+sh+'</span></a><figcaption class="cap"><a class="cap-a" href="#p/'+p.id+'" tabindex="-1" aria-hidden="true"><span>'+lab(p)+'<span class="cap-yr">_'+p.year+'</span></span><span class="cap-m">'+meta(p)+'</span><span class="cap-go">'+t("go")+'</span></a></figcaption></figure>'}
 function buildHome(sec){
 V.home.innerHTML='<div class="grid">'+DATA[sec].map(fig).join("")+'</div>';
 [].forEach.call(V.home.querySelectorAll(".tile"),function(a){var tt=a.querySelector(".txt");
@@ -1017,8 +1023,9 @@ const out=[first],ext0=first.src.split(".").pop(),MAXP=150;
 const head=async u=>{try{const r=await fetch(u,{method:"HEAD"});return r.ok?1:(r.status===404?0:-1)}catch(e){return -1}};
 const t2=await head(dir+pre+2+"."+ext0);
 if(t2===-1){for(let n=2;n<=400;n++){const h=await firstHit(EXT.map(x=>dir+pre+n+"."+x));if(!h)break;out.push(h)}return out}
-const rs=await Promise.all(Array.from({length:MAXP-1},(_,i)=>head(dir+pre+(i+2)+"."+ext0)));
-let n=2;while(n<=MAXP&&rs[n-2]===1){out.push({src:dir+pre+n+"."+ext0,im:null});n++}
+let n=2;const CH=6;
+probe:while(n<=MAXP){const m=Math.min(CH,MAXP-n+1),r=await Promise.all(Array.from({length:m},(_,i)=>head(dir+pre+(n+i)+"."+ext0)));
+for(let i=0;i<m;i++){if(r[i]!==1)break probe;out.push({src:dir+pre+n+"."+ext0,im:null});n++}}
 for(;n<=400;n++){let hit=null;for(const x of EXT){if(x===ext0)continue;if(await head(dir+pre+n+"."+x)===1){hit={src:dir+pre+n+"."+x,im:null};break}}if(!hit)break;out.push(hit)}
 return out}
 async function booklet(src,id,sub,pre,label,mode,done){
@@ -1355,7 +1362,7 @@ return phViaScript().catch(phViaListing).then(function(M){PH=phFromManifest(M);r
 function photosHome(){V.home.innerHTML='<div class="grid" id="phg"></div>';PH=null;
 loadPH().then(function(L){var g=document.getElementById("phg");if(!g)return;
 g.innerHTML=L.map(function(p,i){var im='<img src="'+p.files[0]+'" alt="'+esc(p.city+" "+p.year)+'" decoding="async">';
-return'<figure class="fig rv" style="--d:'+(i%6*70)+'ms"><a class="tile" href="#ph/'+i+'" aria-label="'+esc(p.city+" "+p.year)+'"><div class="im a">'+im+'</div><div class="im b">'+im+'</div></a><figcaption class="cap"><span>'+esc(p.city)+'</span><span>'+esc(p.year)+'</span></figcaption></figure>'}).join("");
+return'<figure class="fig rv" style="--d:'+(i%6*70)+'ms"><a class="tile" href="#ph/'+i+'" aria-label="'+esc(p.city+" "+p.year)+'"><div class="im a">'+im+'</div><div class="im b">'+im+'</div></a><figcaption class="cap"><a class="cap-a" href="#ph/'+i+'" tabindex="-1" aria-hidden="true"><span>'+esc(p.city)+'<span class="cap-yr">'+(p.year?"_"+esc(p.year):"")+'</span></span><span class="cap-m">'+esc(p.year)+'</span><span class="cap-go">'+t("more")+'</span></a></figcaption></figure>'}).join("");
 observe()},function(){var g=document.getElementById("phg");if(g)g.innerHTML='<p class="cap">'+(lang==="fr"?"Liste des photos introuvable : lance une fois site.command pour la générer.":"Photo list not found: run site.command once to generate it.")+'</p>'})}
 function phLoad(strip){var im=[].slice.call(strip.querySelectorAll("img")),n=im.length,ord=[0],k;
 for(k=1;k<=n/2;k++){if(k<n)ord.push(k);if(n-k>k)ord.push(n-k)}
