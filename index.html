@@ -1385,7 +1385,7 @@ addEventListener("hashchange",route);
 var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.06,rootMargin:"0px 0px -3% 0px"}):null;
 function observe(){[].forEach.call(document.querySelectorAll(".rv:not(.in)"),function(el){el.classList.add("in")})}
 function alignHeader(){var h=document.getElementById("hd"),m=document.getElementById("mn"),c=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--c"));if(!c)return;
-h.style.height="";m.style.marginTop="0px";var H=h.offsetHeight,k=Math.max(1,Math.ceil((H-.5)/c));h.style.height=(k*c)+"px";m.style.marginTop=c+"px"}
+m.style.marginTop="0px";var H=h.offsetHeight,n=Math.ceil((H-1)/c)+1;m.style.marginTop=(n*c-H)+"px"}
 function u(){var d=document.documentElement;d.style.setProperty("--c",d.clientWidth/parseFloat(getComputedStyle(d).getPropertyValue("--n"))+"px");alignHeader();fitText()}
 addEventListener("resize",u);
 var bL=document.getElementById("bLang"),bT=document.getElementById("bTheme")||document.createElement("button"),mq=matchMedia("(prefers-color-scheme: dark)");
