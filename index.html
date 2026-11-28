@@ -557,7 +557,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
 all();setTimeout(all,400);setTimeout(all,1500);
 })();</script>
 <script>
-var CONTACT={email:"godfrindmathis@gmail.com",tel:"+32 472 03 42 97"};
+var CONTACT={email:"godfrindmathis@gmail.com"};
 var PHOTOS_DIR="evers/photos/",PHOTOS_EXT=["jpg","jpeg","png","webp","JPG","JPEG","PNG"],PHOTOS_MAX=60;
 var WK_DIRS=["kioske/photos/","Kioske/photos/","kioske/Photos/","kioske/","Kioske/","evers/Workshop/","evers/workshop/"];
 var WK_BOOK_DIRS=["BOOK_MODE_D_EMPLOI/","book/","Book/","livret/","Livret/","mode-demploi/","mode_demploi/","mode d'emploi/","Mode d'emploi/","mode-d-emploi/"];
@@ -834,7 +834,7 @@ V.proj.innerHTML='<article><p class="pcode rv">'+lab(p)+'</p><h1 class="ptitle r
 document.title=lab(p)+" – AMG";return p.sec}
 function contactView(){
 V.contact.innerHTML='<section class="contact"><p class="rv">'+t("cintro")+'</p>'+
-'<dl class="rv"><div><dt>'+t("cmail")+'</dt><dd><a href="mailto:'+CONTACT.email+'">'+CONTACT.email+'</a></dd></div><div><dt>'+t("ctel")+'</dt><dd><a href="tel:'+CONTACT.tel.replace(/\s/g,"")+'">'+CONTACT.tel+'</a></dd></div></dl>'+
+'<dl class="rv"><div><dt>'+t("cmail")+'</dt><dd><a href="mailto:'+CONTACT.email+'">'+CONTACT.email+'</a></dd></div></dl>'+
 '</section>'}
 var nav=document.getElementById("nav");
 function buildNav(){nav.innerHTML=SECS.concat("contact").map(function(k){return'<a href="'+(k==="workshop"?"#p/Kioske":"#"+k)+'" data-k="'+k+'">'+t(k)+'</a>'}).join('<span class="sep">|</span>')}
