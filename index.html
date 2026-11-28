@@ -425,6 +425,7 @@ main{position:relative;z-index:0}
 .phr.phr-c .phr-strip{transform:translateX(calc((100vw - var(--sw))/2 - (var(--k,0) + 1)*(var(--sw) + var(--c)*.5)))}
 }
 </style><style id="direct">.rv{opacity:1!important;transform:none!important;transition:none!important}</style><style id="plan100">.sa-fig[data-pad] img:not(.crop){object-fit:contain}</style><style id="contact-links">.contact dd{overflow-wrap:anywhere}</style><style id="grille-mobile">
+body{width:calc(var(--c)*var(--n));box-sizing:border-box}
 @media (max-width:700px){
 :root[data-sec="photos"] .grid .tile{aspect-ratio:auto;height:calc(var(--c)*7)}
 :root[data-sec="photos"] .grid .cap{height:var(--c);flex-wrap:nowrap;overflow:hidden;margin-top:var(--c);font-size:12px}
@@ -446,12 +447,20 @@ main{position:relative;z-index:0}
 <style id="tap-hint">
 .cap-go{display:none}
 .tile{-webkit-tap-highlight-color:transparent}
+.cap-a{display:flex;justify-content:space-between;gap:1em;width:100%;height:100%;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){
+.fig:has(.cap-a:hover) .tile .im.b{opacity:1}
+.fig:has(.cap-a:hover) .tile .im.a{opacity:0}
+.cap-a:hover span:first-child{color:var(--blue)}
+}
 @media (hover:none),(max-width:700px){
 :root[data-sec="projets"] .cap-m,:root[data-sec="workshop"] .cap-m{display:none}
 :root[data-sec="projets"] .cap-go,:root[data-sec="workshop"] .cap-go{display:inline;color:var(--blue)}
 :root[data-sec="projets"] .tile::after,:root[data-sec="workshop"] .tile::after{content:"";position:absolute;right:calc(var(--c)*.5);bottom:calc(var(--c)*.5);width:var(--c);height:var(--c);border-radius:50%;background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/54% no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:2;pointer-events:none;transition:transform .15s ease,background-color .15s ease}
-:root[data-sec="projets"] .tile:active .im,:root[data-sec="workshop"] .tile:active .im{filter:brightness(.78);transition:filter .12s ease .06s}
-:root[data-sec="projets"] .tile:active::after,:root[data-sec="workshop"] .tile:active::after{transform:scale(.88);background-color:#fff}
+:root[data-sec="projets"] .tile:active .im,:root[data-sec="workshop"] .tile:active .im,:root[data-sec="projets"] .fig:has(.cap-a:active) .tile .im,:root[data-sec="workshop"] .fig:has(.cap-a:active) .tile .im{filter:brightness(.78);transition:filter .12s ease .06s}
+:root[data-sec="projets"] .tile:active::after,:root[data-sec="workshop"] .tile:active::after,:root[data-sec="projets"] .fig:has(.cap-a:active) .tile::after,:root[data-sec="workshop"] .fig:has(.cap-a:active) .tile::after{transform:scale(.88);background-color:#fff}
+:root[data-sec="projets"] .fig:has(.cap-a:hover) .tile .im.b,:root[data-sec="workshop"] .fig:has(.cap-a:hover) .tile .im.b{opacity:0}
+:root[data-sec="projets"] .fig:has(.cap-a:hover) .tile .im.a,:root[data-sec="workshop"] .fig:has(.cap-a:hover) .tile .im.a{opacity:1}
 }
 </style>
 </head>
@@ -690,7 +699,7 @@ function layer(src,alt,seed){return src?'<img src="'+src+'" alt="'+alt+'" decodi
 var ALL=[];SECS.forEach(function(k){DATA[k].forEach(function(p,i){p.sec=k;p.n=i+1;p.seed=ALL.length*3+1;ALL.push(p)})});
 function fig(p){
 var d=tx(p.d),sh=tx(p.sh)||d;
-return '<figure class="fig rv" style="--d:'+((p.n-1)%4*70)+'ms"><a class="tile" href="#p/'+p.id+'" aria-label="'+d+'"><div class="im a">'+layer(p.img,d,p.seed)+'</div><div class="im b">'+layer(p.img2||p.img,d,p.img2?p.seed+1:p.seed+100)+'</div><span class="txt">'+lab(p)+'<br>'+sh+'</span></a><figcaption class="cap"><span>'+lab(p)+'</span><span class="cap-m">'+meta(p)+'</span><span class="cap-go">'+t("go")+'</span></figcaption></figure>'}
+return '<figure class="fig rv" style="--d:'+((p.n-1)%4*70)+'ms"><a class="tile" href="#p/'+p.id+'" aria-label="'+d+'"><div class="im a">'+layer(p.img,d,p.seed)+'</div><div class="im b">'+layer(p.img2||p.img,d,p.img2?p.seed+1:p.seed+100)+'</div><span class="txt">'+lab(p)+'<br>'+sh+'</span></a><figcaption class="cap"><a class="cap-a" href="#p/'+p.id+'" tabindex="-1" aria-hidden="true"><span>'+lab(p)+'</span><span class="cap-m">'+meta(p)+'</span><span class="cap-go">'+t("go")+'</span></a></figcaption></figure>'}
 function buildHome(sec){
 V.home.innerHTML='<div class="grid">'+DATA[sec].map(fig).join("")+'</div>';
 [].forEach.call(V.home.querySelectorAll(".tile"),function(a){var tt=a.querySelector(".txt");
@@ -1402,7 +1411,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forE
 function observe(){[].forEach.call(document.querySelectorAll(".rv:not(.in)"),function(el){el.classList.add("in")})}
 function alignHeader(){var h=document.getElementById("hd"),m=document.getElementById("mn"),c=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--c"));if(!c)return;
 h.style.height="";m.style.marginTop="0px";var H=h.offsetHeight,k=Math.max(1,Math.ceil((H-.5)/c));h.style.height=(k*c)+"px";m.style.marginTop=c+"px"}
-function u(){var d=document.documentElement;d.style.setProperty("--c",d.clientWidth/parseFloat(getComputedStyle(d).getPropertyValue("--n"))+"px");alignHeader();fitText()}
+function u(){var d=document.documentElement;d.style.setProperty("--c",Math.floor(d.clientWidth*(window.devicePixelRatio||1)/parseFloat(getComputedStyle(d).getPropertyValue("--n")))/(window.devicePixelRatio||1)+"px");alignHeader();fitText()}
 addEventListener("resize",u);
 var bL=document.getElementById("bLang"),bT=document.getElementById("bTheme")||document.createElement("button"),mq=matchMedia("(prefers-color-scheme: dark)");
 function curTheme(){return document.documentElement.dataset.theme||(mq.matches?"dark":"light")}
