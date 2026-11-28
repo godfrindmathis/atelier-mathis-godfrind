@@ -111,10 +111,10 @@ dd{margin:0}
 .ev-plan{grid-column:1/10;grid-row:7/13}
 .ev-roul{outline:none}
 .r-plans{grid-column:11/20;grid-row:7/13}
-.r-tech{grid-column:1/9;grid-row:16/29;align-self:start;height:calc(var(--c)*13);margin-left:calc(var(--c)*-1)}
-.r-cut{grid-column:11/20;grid-row:16/22;align-self:start;height:calc(var(--c)*6)}
-.r-elev{grid-column:11/20;grid-row:23/29;align-self:start;height:calc(var(--c)*6)}
-.ev-rev{grid-column:7/14;grid-row:32/42;position:relative;--p:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:#fff}
+.r-tech{grid-column:1/9;grid-row:15/28;align-self:start;height:calc(var(--c)*13);margin-left:calc(var(--c)*-1)}
+.r-cut{grid-column:11/20;grid-row:15/21;align-self:start;height:calc(var(--c)*6)}
+.r-elev{grid-column:11/20;grid-row:22/28;align-self:start;height:calc(var(--c)*6)}
+.ev-rev{grid-column:7/14;grid-row:30/40;position:relative;--p:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:#fff}
 .ev-rev .ev-fig{position:absolute;inset:0;grid-column:auto;grid-row:auto}
 .ev-rev .f-ap{clip-path:inset(0 calc(100% - var(--p) * 1%) 0 0)}
 .rv-line{position:absolute;top:0;bottom:0;left:calc(var(--p) * 1%);width:2px;margin-left:-1px;background:var(--blue);pointer-events:none;z-index:2}
@@ -131,7 +131,7 @@ dd{margin:0}
 .ev-roul .arw svg,.bk-arw svg{width:42%;height:42%;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:square}
 .ev-roul .prev,.bk-arw.prev{left:calc(var(--c)*.12)}
 .ev-roul .next,.bk-arw.next{right:calc(var(--c)*.12)}
-.ev-roul.r-photos{grid-column:4/17;grid-row:45/55;display:grid;grid-template-columns:var(--c) calc(var(--c)*11) var(--c);grid-template-rows:100%;align-items:center;background:transparent;overflow:visible}
+.ev-roul.r-photos{grid-column:4/17;grid-row:42/52;display:grid;grid-template-columns:var(--c) calc(var(--c)*11) var(--c);grid-template-rows:100%;align-items:center;background:transparent;overflow:visible}
 .r-photos .zone{grid-column:2;grid-row:1;position:relative;height:100%;overflow:hidden}
 .r-photos .zone::before{content:"";position:absolute;inset:0;border:1px dashed var(--line);pointer-events:none}
 .r-photos.has .zone::before{display:none}
@@ -141,7 +141,7 @@ dd{margin:0}
 .r-photos .prev{grid-column:1;grid-row:1;left:auto}
 .r-photos .next{grid-column:3;grid-row:1;right:auto}
 .r-photos:not(.multi) .arw{display:none}
-.ev-book{position:relative;grid-row:58/64;align-self:start;height:calc(var(--c)*6);outline:none;touch-action:pan-y}
+.ev-book{position:relative;grid-row:55/61;align-self:start;height:calc(var(--c)*6);outline:none;touch-action:pan-y}
 .ev-book.bk-in{grid-column:1/10}
 .ev-book.bk-ph{grid-column:11/20}
 .bk-pg{position:absolute;top:0;height:100%;width:50%;overflow:hidden;background:#fff;transition:opacity .18s ease;cursor:pointer}
@@ -154,7 +154,7 @@ dd{margin:0}
 .ev-book.two .bk-r::after{left:0;background:linear-gradient(to right,rgba(0,0,0,.2),transparent)}
 .bk-arw.off{display:none}
 .bk-n{position:absolute;left:0;right:0;top:calc(100% + var(--c)*.08);text-align:center;font-size:max(10px,calc(var(--c)*.17));letter-spacing:.06em;color:var(--mute);line-height:1;pointer-events:none}
-.ev-blk{grid-column:1/20;grid-row:67/82;align-self:start;display:grid;grid-template-columns:calc(var(--c)*14) var(--c) calc(var(--c)*4);align-items:stretch}
+.ev-blk{grid-column:1/20;grid-row:63/78;align-self:start;display:grid;grid-template-columns:calc(var(--c)*14) var(--c) calc(var(--c)*4);align-items:stretch}
 .ev-left{grid-column:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
 .ev-col{grid-column:3;display:flex;flex-direction:column;gap:var(--c)}
 .ev-txt{font-size:calc(var(--c)*.2);line-height:1.55;text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none;overflow-wrap:normal;word-break:normal}
@@ -254,7 +254,7 @@ main{position:relative;z-index:0}
 .wk-slide{transition:opacity .3s ease}
 .ev-roul,.wk-rl{cursor:pointer}
 .rs .ev-roul.r-photos{grid-row:1/9}
-.ev-cap{grid-column:5/16;grid-row:55;margin:0;height:var(--c);align-items:flex-start}
+.ev-cap{grid-column:5/16;grid-row:52;margin:0;height:var(--c);align-items:flex-start}
 .wk .ev-info{grid-row:3/6}
 .wk .ev-visuel{grid-row:1/6}
 .wk .ev-info div{line-height:calc(var(--c)/2)}
@@ -282,7 +282,7 @@ main{position:relative;z-index:0}
 .sa .ev-visuel{overflow:hidden}
 .sa-sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;will-change:transform}
 .sa-body{margin-top:calc(var(--c)*2)}
-.sa-body>*{margin-bottom:calc(var(--c)*3)}
+.sa-body>*{margin-bottom:calc(var(--c)*2)}
 .sa-body>:last-child{margin-bottom:0}
 .sa-fig{position:relative;overflow:hidden;flex:none;background:#fff;margin-left:0;margin-right:0;margin-top:calc(var(--c)*var(--mt,0));width:calc(var(--c)*var(--w,19));height:calc(var(--c)*var(--h,4))}
 .sa-fig:not(.has)::before{content:"";position:absolute;inset:0;border:1px dashed var(--line)}
@@ -405,7 +405,7 @@ main{position:relative;z-index:0}
 }
 @media (max-width:700px){
 .ev .ev-sub{display:flex;align-items:center;height:calc(var(--c)*3);margin:0}
-.sa-pan{margin-top:calc(var(--c)*4)}
+.sa-pan{margin-top:calc(var(--c)*2)}
 :root[data-sec="photos"] .ev-roul.r-photos{display:block;width:100vw;margin:0 0 0 calc(var(--c)*-1);overflow:hidden;touch-action:pan-y}
 :root[data-sec="photos"] .r-photos .zone{position:absolute;inset:0;height:auto}
 :root[data-sec="photos"] .r-photos .arw{display:none}
@@ -474,17 +474,18 @@ body{width:calc(var(--c)*var(--n));box-sizing:border-box}
 }
 </style>
 <style id="projet-suivant">
-.pnext{display:flex;align-items:center;justify-content:space-between;gap:1em;margin-top:calc(var(--c)*2);height:calc(var(--c)*2);border-top:1px solid var(--line);color:var(--ink);text-decoration:none;position:relative;-webkit-tap-highlight-color:transparent}
+.pnext{display:flex;align-items:center;justify-content:space-between;gap:1em;margin-top:var(--c);height:calc(var(--c)*2);border-top:1px solid var(--line);color:var(--ink);text-decoration:none;position:relative;-webkit-tap-highlight-color:transparent}
+.sa-body>:last-child{margin-bottom:0}
 .pnext::before,.pnext::after{content:"";position:absolute;top:-4px;width:1px;height:7px;background:var(--line)}
 .pnext::before{left:0}.pnext::after{right:0}
 .pn-l{font-size:13px;letter-spacing:.04em;color:var(--mute)}
-.pn-t{font-size:clamp(17px,calc(var(--c)*.45),30px);color:var(--blue);white-space:nowrap}
+.pn-t{font-size:clamp(17px,calc(var(--c)*.45),30px);color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .pn-t i{font-style:normal;display:inline-block;margin-left:.15em;transition:transform .25s ease}
 @media (hover:hover){.pnext:hover .pn-t i{transform:translateX(.35em)}.pnext:hover .pn-l{color:var(--ink)}}
 .pnext:active .pn-t{opacity:.6}
 .pnext:focus-visible{outline:1px solid var(--blue);outline-offset:4px}
 @media (min-width:701px){.pn-l{font-size:12.5px}}
-</style><meta name="amg-version" content="2026-11-29-projet-suivant"></head>
+</style><meta name="amg-version" content="2026-11-29-ligne-1-carre"></head>
 <body>
 <div id="xh" aria-hidden="true"><i></i><i></i></div>
 <header id="hd">
@@ -700,10 +701,10 @@ ressources:[P("Ressource1","Ressource – titre","Resource – title",""),P("Res
 photos:[P("Photo1","Photo – légende","Photo – caption",""),P("Photo2","Photo – légende","Photo – caption",""),P("Photo3","Photo – légende","Photo – caption",""),P("Photo4","Photo – légende","Photo – caption","")]};
 var SECS=["projets","workshop","ressources","photos"];
 var UI={
-fr:{go:"Voir le projet →",nextP:"Projet suivant",sub:"Étudiant en Master 2 architecture",uni:"Université de Liège, Belgique",projets:"projets",workshop:"workshop",ressources:"ressources",photos:"photos",contact:"contact",
+fr:{go:"Voir le projet →",nextP:"Projet suivant",nextA:"Album suivant",sub:"Étudiant en Master 2 architecture",uni:"Université de Liège, Belgique",projets:"projets",workshop:"workshop",ressources:"ressources",photos:"photos",contact:"contact",
 scale:"éch.",fig:"fig.",plan:"plan",section:"coupe",year:"Année",place:"Lieu",area:"Surface",prog:"Programme",mat:"Matériaux",studio:"Atelier",wk:"Workshop",authors:"Auteurs",prev:"Précédent",next:"Suivant",
 plan200:"Plan d’implantation 1/200",plansAlt:"Plans",techAlt:"Coupes techniques",cutAlt:"Coupes",elevAlt:"Élévations",photoAlt:"Photos de la maquette",page:"page",facB:"Façade avant",facA:"Façade après",maqAlt:"Maquette",axoAlt:"Axonométrie",schAlt:"Schéma",freAlt:"Fresque",wkAlt:"Kioske – photo d’ouverture",wkPh:"Kioske – photos",wkBook:"Mode d’emploi",vidMont:"Montage – time-lapse",vidDemo:"Démontage – time-lapse",play:"Lancer la vidéo",pause:"Mettre en pause",reveal:"Révéler la façade après : faire glisser",cintro:"Pour toute question ou prise de contact :",cmail:"E-mail",ctel:"Téléphone",toLight:"Clair",toDark:"Sombre",other:"EN",altLang:"Switch to English",altTheme:"Changer de thème"},
-en:{go:"View project →",nextP:"Next project",sub:"Master’s student in architecture",uni:"University of Liège, Belgium",projets:"projects",workshop:"workshop",ressources:"resources",photos:"photos",contact:"contact",
+en:{go:"View project →",nextP:"Next project",nextA:"Next album",sub:"Master’s student in architecture",uni:"University of Liège, Belgium",projets:"projects",workshop:"workshop",ressources:"resources",photos:"photos",contact:"contact",
 scale:"scale",fig:"fig.",plan:"plan",section:"section",year:"Year",place:"Location",area:"Area",prog:"Programme",mat:"Materials",studio:"Studio",wk:"Workshop",authors:"Authors",prev:"Previous",next:"Next",
 plan200:"Site plan 1:200",plansAlt:"Plans",techAlt:"Technical sections",cutAlt:"Sections",elevAlt:"Elevations",photoAlt:"Model photographs",page:"page",facB:"Façade before",facA:"Façade after",maqAlt:"Model",axoAlt:"Axonometric drawing",schAlt:"Diagram",freAlt:"Frieze",wkAlt:"Kiosk – opening photograph",wkPh:"Kiosk – photographs",wkBook:"User manual",vidMont:"Assembly – time-lapse",vidDemo:"Disassembly – time-lapse",play:"Play video",pause:"Pause video",reveal:"Reveal the façade after : drag",cintro:"For any question or to get in touch:",cmail:"Email",ctel:"Phone",toLight:"Light",toDark:"Dark",other:"FR",altLang:"Passer en français",altTheme:"Change theme"}};
 function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
@@ -890,7 +891,10 @@ box.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)<=Math.abs(e.delta
 function peek(){if(red||box.classList.contains("used"))return;tween(35,1100);
 setTimeout(function(){if(!box.classList.contains("used")&&!drag)tween(0,1000)},1700)}
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(peek,500)}},{threshold:.6});io.observe(box)}}
-function addNext(p){var O=[EVERS,SANT,DON,OUP,KIOSKE],i=O.indexOf(p);if(i<0)return;var nx=O[(i+1)%O.length];
+function snapNext(){var a=document.querySelector(".pnext");if(!a)return;var c=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--c"));if(!c)return;a.style.marginTop="";var t=(a.getBoundingClientRect().top+scrollY)/c,f=t-Math.floor(t+.02);if(f>.02)a.style.marginTop=(1+(1-f))*c+"px"}
+window.addEventListener("resize",snapNext);
+function armNext(){snapNext();[120,600,1600].forEach(function(ms){setTimeout(snapNext,ms)});if(!V.proj.__sn){V.proj.__sn=1;V.proj.addEventListener("load",snapNext,true)}}
+function addNext(p){var O=[EVERS,SANT,DON,OUP],i=O.indexOf(p);if(i<0)return;setTimeout(armNext,0);var nx=O[(i+1)%O.length];
 V.proj.insertAdjacentHTML("beforeend",'<a class="pnext" href="#p/'+nx.id+'"><span class="pn-l">'+t("nextP")+'</span><span class="pn-t">'+lab(nx)+' <i>→</i></span></a>')}
 function projView(id){
 var p=ALL.filter(function(x){return x.id===id})[0];if(!p)return false;
@@ -1440,7 +1444,9 @@ lab(cur());r.tabIndex=0}
 function photoDetail(idx){V.proj.innerHTML="";
 loadPH().then(function(L){var p=L[idx];if(!p||location.hash.indexOf("#ph/")!==0)return;
 V.proj.innerHTML='<section class="phw"><div class="phr" tabindex="0" role="group" aria-roledescription="carousel" aria-label="'+esc(p.city+" "+p.year)+'"><div class="phr-win"><div class="phr-strip"></div></div><button class="bk-arw prev off" type="button" aria-label="'+t("prev")+'">'+ARW_L+'</button><button class="bk-arw next off" type="button" aria-label="'+t("next")+'">'+ARW_R+'</button><div class="bk-n" aria-live="polite"></div></div></section>';
-phRoulette(V.proj.querySelector(".phr"),p.files);observe()})}
+phRoulette(V.proj.querySelector(".phr"),p.files);
+if(L.length>1){setTimeout(armNext,0);var ni=(idx+1)%L.length,na=L[ni];V.proj.insertAdjacentHTML("beforeend",'<a class="pnext" href="#ph/'+ni+'"><span class="pn-l">'+t("nextA")+'</span><span class="pn-t">'+esc(na.city+(na.year?" "+na.year:""))+' <i>→</i></span></a>')}
+observe()})}
 function route(){
 var h=decodeURIComponent(location.hash.slice(1));
 if(h==="workshop"){location.replace("#p/Kioske");return}
