@@ -424,7 +424,21 @@ main{position:relative;z-index:0}
 .phr.phr-c{width:100vw;max-width:none;margin-left:calc(var(--c)*-1)}
 .phr.phr-c .phr-strip{transform:translateX(calc((100vw - var(--sw))/2 - (var(--k,0) + 1)*(var(--sw) + var(--c)*.5)))}
 }
-</style><style id="direct">.rv{opacity:1!important;transform:none!important;transition:none!important}</style><style id="plan100">.sa-fig[data-pad] img:not(.crop){object-fit:contain}</style><style id="contact-links">.contact dd{overflow-wrap:anywhere}</style></head>
+</style><style id="direct">.rv{opacity:1!important;transform:none!important;transition:none!important}</style><style id="plan100">.sa-fig[data-pad] img:not(.crop){object-fit:contain}</style><style id="contact-links">.contact dd{overflow-wrap:anywhere}</style><style id="grille-mobile">
+@media (max-width:700px){
+:root[data-sec="photos"] .grid .tile{aspect-ratio:auto;height:calc(var(--c)*7)}
+:root[data-sec="photos"] .grid .cap{height:var(--c);flex-wrap:nowrap;overflow:hidden;margin-top:0}
+.wk .wk-vcap{margin-top:0;height:var(--c);padding-top:3px;overflow:hidden}
+.contact{max-width:none}
+.contact p{margin:0 0 var(--c);font-size:calc(var(--lh)*.6);line-height:var(--lh)}
+.contact dl{margin:0 0 var(--c);font-size:calc(var(--lh)*.6);line-height:var(--lh)}
+.contact dl div{padding:0;border-top:0;box-shadow:inset 0 1px 0 var(--line);min-height:var(--lh)}
+}
+@media (max-width:520px){
+:root[data-sec="photos"] .grid .tile{height:calc(var(--c)*10)}
+:root[data-sec="photos"] .grid .cap{height:calc(var(--c)*2);flex-wrap:wrap;align-content:flex-start}
+}
+</style></head>
 <body>
 <div id="xh" aria-hidden="true"><i></i><i></i></div>
 <header id="hd">
