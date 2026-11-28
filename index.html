@@ -73,21 +73,12 @@ nav a:hover,nav a:focus-visible,nav a.on{color:var(--blue)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 .view[hidden]{display:none}
 article{padding-top:var(--c)}
-.pcode{margin:0;color:var(--mute);font-size:13px;letter-spacing:.06em}
-.ptitle{font:700 24px/1.25 var(--font);margin:6px 0 calc(var(--c)/2);max-width:34ch}
-.hero{margin:0 0 calc(var(--c)/2)}
-.ph{aspect-ratio:16/9;position:relative;background:var(--bg)}
-.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--c);margin-bottom:var(--c)}
-.cols p{margin:0;max-width:62ch}
 dl{margin:0;font-size:14px}
 dl div{display:flex;gap:1em;padding:6px 0;border-top:1px solid var(--line)}
 dt{color:var(--mute);min-width:6.5em}
 dd{margin:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--c);margin-bottom:calc(var(--c)/2)}
 .two .fig{margin:0}
-.pn{display:flex;justify-content:space-between;margin:calc(var(--c)/2) 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:400;text-transform:none}
-.pn a:hover{color:var(--blue)}
 .contact{max-width:62ch;margin-top:var(--c)}
 .contact p{margin:0 0 1.4em}
 .contact dl{font-size:17px;margin-bottom:1.6em}
@@ -167,7 +158,6 @@ dd{margin:0}
 .ev-sch{height:calc(var(--c)*2)}
 .ev-axo{height:calc(var(--c)*6)}
 .ev-fres{height:calc(var(--c)*3)}
-/* ---- page Kioske (workshop) : roulette 3/4, livret, vidéos ---- */
 .wk-rl{grid-column:1/20;grid-row:7/15;position:relative;height:calc(var(--c)*8);outline:none;touch-action:pan-y}
 .wk-win{position:absolute;inset:0;overflow:hidden}
 .wk-win::before{content:"";position:absolute;inset:0;border:1px dashed var(--line);pointer-events:none}
@@ -222,7 +212,7 @@ main{position:relative;z-index:0}
 .vbar b{display:block;height:100%;width:var(--vp,0%);background:var(--blue)}
 .vtime{position:absolute;right:calc(var(--c)*.2);bottom:calc(var(--c)*.25);font-size:max(10px,calc(var(--c)*.17));letter-spacing:.06em;color:#fff;z-index:3;font-variant-numeric:tabular-nums}
 @media (max-width:999px){header{height:auto;padding:12px var(--c) 12px;display:block}}
-@media (max-width:700px){:root{--n:11}.grid{grid-template-columns:repeat(2,calc(var(--c)*4))}.cols,.two{grid-template-columns:1fr}
+@media (max-width:700px){:root{--n:11}.grid{grid-template-columns:repeat(2,calc(var(--c)*4))}.two{grid-template-columns:1fr}
 .ev{display:block}.ev-title{height:auto;font-size:36px;margin:0 0 10px;color:var(--blue)}.ev-title span{transform:none}.ev-sub{display:block;font-size:15px;margin:0 0 14px}
 .ev-info{display:block;font-size:13px;margin-bottom:16px}.ev-info div{grid-template-columns:5.5em 1fr;padding:6px 0;white-space:normal;align-items:start}.ev-visuel{aspect-ratio:16/9}
 .ev-plan,.ev-roul{margin-top:18px;margin-left:0;height:auto}.ev-plan,.r-plans,.r-elev,.r-cut{aspect-ratio:3/2}.r-tech{aspect-ratio:9/13}
@@ -236,7 +226,7 @@ main{position:relative;z-index:0}
 .wk-bk{height:auto;margin:18px 0 30px}.wk-bkw{position:relative;margin-left:0;width:100%;height:auto;aspect-ratio:var(--bkar,3/2)}
 .wk-vids{display:block;padding-left:0;margin-top:18px}.wk-vid{width:100%;height:auto;aspect-ratio:var(--ar,3/4);margin-bottom:18px}
 .ev-roul .arw,.bk-arw{width:36px;height:36px;margin-top:-18px}.r-photos .arw{margin-top:0}}
-@media (max-width:520px){:root{--n:16}.grid{grid-template-columns:1fr}.tile{aspect-ratio:14/10}body{font-size:16px}.hl{padding-right:0}.ctl{position:static;margin-top:4px}.ptitle{font-size:20px}.sep{margin:0 .4em}.cap{font-size:11px;padding-top:3px}}
+@media (max-width:520px){:root{--n:16}.grid{grid-template-columns:1fr}.tile{aspect-ratio:14/10}body{font-size:16px}.hl{padding-right:0}.ctl{position:static;margin-top:4px}.sep{margin:0 .4em}.cap{font-size:11px;padding-top:3px}}
 </style>
 <style id="kioske-visibility-fix">.wk-vid{clip-path:none!important}.wk-vid video{transform:none!important}</style><style id="site-patch">
 :root[data-sec="workshop"],:root[data-sec="ressources"],:root[data-sec="photos"],:root[data-sec="contact"]{--bg:#000;--ink:#e8e8e8;--mute:#999;--plan:#6a6a6a;--blue:#7aa2ff;--line:#444;--rule:#333;--gl:rgba(255,255,255,.08);color-scheme:dark}
@@ -452,6 +442,8 @@ body{width:calc(var(--c)*var(--n));box-sizing:border-box}
 <style id="tap-hint">
 .cap-go,.cap-yr{display:none}
 .tile{-webkit-tap-highlight-color:transparent}
+:root[data-sec="projets"] .tile img,:root[data-sec="workshop"] .tile img{opacity:0;transition:opacity .4s ease}
+:root[data-sec="projets"] .tile img.ld,:root[data-sec="workshop"] .tile img.ld{opacity:1}
 .cap-a{display:flex;justify-content:space-between;gap:1em;width:100%;height:100%;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .cap-a>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cap-go{flex:none;white-space:nowrap}
@@ -485,7 +477,7 @@ body{width:calc(var(--c)*var(--n));box-sizing:border-box}
 .pnext:active .pn-t{opacity:.6}
 .pnext:focus-visible{outline:1px solid var(--blue);outline-offset:4px}
 @media (min-width:701px){.pn-l{font-size:12.5px}}
-</style><meta name="amg-version" content="2026-11-29-ligne-1-carre"></head>
+</style><meta name="amg-version" content="2026-11-29-allege-2"></head>
 <body>
 <div id="xh" aria-hidden="true"><i></i><i></i></div>
 <header id="hd">
@@ -658,8 +650,7 @@ ul:["Setback : no dwelling is more than 7 metres deep from a façade, which ens
 "Typologies : the 3- and 4-bedroom dwellings sit in the four corners and benefit from two orientations. Between them, the single-aspect 1- and 2-bedroom dwellings are designed as duplexes with double-height living spaces.",
 "Opening up the façades : where the tower stood, a new recessed skin with a new architectural language allows larger openings and usable outdoor space. Sun shades are removed in front of living spaces and window sills are lowered, so the building no longer turns in on itself. They remain in front of the bedrooms to preserve privacy."]}};
 function P(name,fr,en,scale,img,img2,year,city){return{id:name,name:name,d:{fr:fr,en:en},scale:scale||"",img:img||"",img2:img2||"",
-year:year||"2026",city:city||"Liège",place:{fr:"Liège, Belgique",en:"Liège, Belgium"},area:"— m²",prog:{fr:"À préciser",en:"To be specified"},mat:{fr:"À préciser",en:"To be specified"},
-txt:{fr:"Texte de présentation du projet : contexte, intention et parti pris architectural.",en:"Project presentation : context, intent and architectural approach."},gal:["",""],galcap:["plan","section"]}}
+year:year||"2026",city:city||"Liège"}}
 var EVERS=P("Evers","Reconversion d’un bâtiment de bureaux de la Commission européenne en immeuble mixte accueillant logements et fonction publique.","Conversion of a European Commission office building into a mixed-use building housing dwellings and public functions.","",COUV1,COUV2,"2026","Bruxelles");
 EVERS.sh={fr:"Reconversion d’un bâtiment de bureaux de la Commission européenne en immeuble mixte",en:"Conversion of a European Commission office building into a mixed-use building"};
 EVERS.ev={visuel:VISUEL,plan200:PLAN200,roulette:ROULETTE,tech:TECH,coupes:COUPES,elev:ELEV,fac:FAC,maq:MAQ,axo:AXO,sch:SCH,fre:FRE,
@@ -696,9 +687,9 @@ OUP.ou={info:[["place",{fr:"Oupeye, Liège",en:"Oupeye, Liège"}],
 ["authors",{fr:"Godfrind Mathis",en:"Godfrind Mathis"}]]};
 var DATA={
 projets:[EVERS,SANT,DON,OUP],
-workshop:[KIOSKE,P("Workshop2","Workshop – titre, lieu, année","Workshop – title, place, year","1:50"),P("Workshop3","Workshop – titre, lieu, année","Workshop – title, place, year","1:50"),P("Workshop4","Workshop – titre, lieu, année","Workshop – title, place, year","1:50")],
-ressources:[P("Ressource1","Ressource – titre","Resource – title",""),P("Ressource2","Ressource – titre","Resource – title",""),P("Ressource3","Ressource – titre","Resource – title",""),P("Ressource4","Ressource – titre","Resource – title","")],
-photos:[P("Photo1","Photo – légende","Photo – caption",""),P("Photo2","Photo – légende","Photo – caption",""),P("Photo3","Photo – légende","Photo – caption",""),P("Photo4","Photo – légende","Photo – caption","")]};
+workshop:[KIOSKE],
+ressources:[],
+photos:[]};
 var SECS=["projets","workshop","ressources","photos"];
 var UI={
 fr:{go:"Voir le projet →",nextP:"Projet suivant",nextA:"Album suivant",sub:"Étudiant en Master 2 architecture",uni:"Université de Liège, Belgique",projets:"projets",workshop:"workshop",ressources:"ressources",photos:"photos",contact:"contact",
@@ -715,14 +706,7 @@ function pad(i){return(i<10?"0":"")+i}
 function lab(p){return pad(p.n)+"_"+p.name}
 function meta(p){return p.year+" · "+p.city}
 var V={home:document.getElementById("v-home"),proj:document.getElementById("v-proj"),contact:document.getElementById("v-contact")};
-function rnd(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
-function plan(i){var r=rnd(i*977+13),o='<svg viewBox="0 0 300 200" role="img" aria-label="Image provisoire" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="var(--plan)" stroke-width=".7">';
-for(var k=0;k<26;k++){o+='<circle cx="'+(r()*300|0)+'" cy="'+(r()*200|0)+'" r="'+(3+r()*7|0)+'" opacity=".35"/>'}
-for(k=0;k<7;k++){var x=30+r()*170,y=25+r()*100,w=30+r()*80,h=20+r()*50;
-o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" stroke-width="1.3"/>';
-for(var j=1;j<4;j++){o+='<line x1="'+(x+w*j/4)+'" y1="'+y+'" x2="'+(x+w*j/4)+'" y2="'+(y+h*(.4+r()*.6))+'"/>'}}
-return o+'</g></svg>'}
-function layer(src,alt,seed){return src?'<img src="'+src+'" alt="'+alt+'" decoding="async">':plan(seed)}
+function layer(src,alt){return src?'<img src="'+src+'" alt="'+alt+'" decoding="async">':""}
 var ALL=[];SECS.forEach(function(k){DATA[k].forEach(function(p,i){p.sec=k;p.n=i+1;p.seed=ALL.length*3+1;ALL.push(p)})});
 function fig(p){
 var d=tx(p.d),sh=tx(p.sh)||d;
@@ -753,7 +737,6 @@ car("r-plans",e.roulette,t("plansAlt"))+car("r-tech",e.tech,t("techAlt"))+car("r
 carPhotos(t("photoAlt"))+'<p class="cap ev-cap">'+(lang==="fr"?"Maquette sélectionnée pour l’exposition “DEMAINS” Rue Lambert Lombard":"Model selected for the exhibition “DEMAINS” Rue Lambert Lombard")+'</p>'+BOOKS.map(bookHTML).join("")+
 '<div class="ev-blk"><div class="ev-left">'+txtHTML()+'<figure class="ev-fig ev-fres"><img src="'+e.fre+'" alt="'+t("freAlt")+'" decoding="async" draggable="false"></figure></div>'+
 '<div class="ev-col"><figure class="ev-fig ev-maq"><img src="'+e.maq+'" alt="'+t("maqAlt")+'" decoding="async" draggable="false"></figure><figure class="ev-fig ev-sch"><img src="'+e.sch+'" alt="'+t("schAlt")+'" decoding="async" draggable="false"></figure><figure class="ev-fig ev-axo"><img src="'+e.axo+'" alt="'+t("axoAlt")+'" decoding="async" draggable="false"></figure></div></div></section>'}
-/* ================= page Kioske (workshop) ================= */
 var PLAY_SVG='<svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 function vidHTML(k,i){var cp=lang==="fr"?(k==="demo"?"Démontage":"Montage"):(k==="demo"?"Disassembly":"Assembly");return'<div class="wk-vw"><figure class="wk-vid" data-k="'+k+'" style="--vd:'+(i*220)+'ms"><video muted loop playsinline preload="metadata" aria-label="'+t(k==="mont"?"vidMont":"vidDemo")+'"></video><div class="vcover"><span class="vbtn" role="button" aria-label="'+t("play")+'">'+PLAY_SVG+'</span></div><span class="vtime"></span><i class="vbar" aria-hidden="true"><b></b></i></figure><p class="cap wk-vcap"><span>'+cp+'</span></p></div>'}
 function wkView(p){
@@ -898,19 +881,12 @@ function addNext(p){var O=[EVERS,SANT,DON,OUP],i=O.indexOf(p);if(i<0)return;setT
 V.proj.insertAdjacentHTML("beforeend",'<a class="pnext" href="#p/'+nx.id+'"><span class="pn-l">'+t("nextP")+'</span><span class="pn-t">'+lab(nx)+' <i>→</i></span></a>')}
 function projView(id){
 var p=ALL.filter(function(x){return x.id===id})[0];if(!p)return false;
-var list=DATA[p.sec],i=list.indexOf(p),pv=list[(i+list.length-1)%list.length],nx=list[(i+1)%list.length],d=tx(p.d);
 if(p.ev){V.proj.innerHTML=evView(p);initRoul();initBooks();initRev();loadPhotos();evLoupe();addNext(p);document.title=lab(p)+" – AMG";return p.sec}
 if(p.sa){V.proj.innerHTML=saView(p);saInit();addNext(p);document.title=lab(p)+" – AMG";return p.sec}
 if(p.db){V.proj.innerHTML=dbView(p);dbInit();addNext(p);document.title=lab(p)+" – AMG";return p.sec}
 if(p.ou){V.proj.innerHTML=OUX.view(p);OUX.init();addNext(p);document.title=lab(p)+" – AMG";return p.sec}
 if(p.wk){V.proj.innerHTML=wkView(p);initWk();addNext(p);document.title=lab(p)+" – AMG";return p.sec}
-var fi=[["year",p.year],["place",tx(p.place)],["area",p.area],["prog",tx(p.prog)],["mat",tx(p.mat)]].map(function(r){return'<div><dt>'+t(r[0])+'</dt><dd>'+r[1]+'</dd></div>'}).join("");
-var sc=p.scale?t("scale")+" "+p.scale:"";
-var two=[0,1].map(function(j){return'<figure class="fig rv"><div class="ph">'+layer(p.gal[j],d,p.seed+10+j)+'</div><figcaption class="cap"><span>'+t("fig")+" "+pad(j+2)+" — "+t(p.galcap[j])+'</span><span>'+sc+'</span></figcaption></figure>'}).join("");
-var body='<figure class="fig hero rv"><div class="ph">'+layer(p.img,d,p.seed)+'</div><figcaption class="cap"><span>'+t("fig")+' 01</span><span>'+meta(p)+'</span></figcaption></figure><div class="cols rv"><p>'+tx(p.txt)+'</p><dl>'+fi+'</dl></div><div class="two">'+two+'</div>';
-V.proj.innerHTML='<article><p class="pcode rv">'+lab(p)+'</p><h1 class="ptitle rv">'+d+'</h1>'+body+
-'<div class="pn rv"><a href="#p/'+pv.id+'">← '+t("prev")+" · "+lab(pv)+'</a><a href="#p/'+nx.id+'">'+lab(nx)+" · "+t("next")+' →</a></div></article>';
-document.title=lab(p)+" – AMG";return p.sec}
+return false}
 function contactView(){
 V.contact.innerHTML='<section class="contact"><p class="rv">'+t("cintro")+'</p>'+
 '<dl class="rv"><div><dt>'+t("cmail")+'</dt><dd><a href="mailto:'+CONTACT.email+'">'+CONTACT.email+'</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mathisgodfrind/" target="_blank" rel="noopener">linkedin.com/in/mathisgodfrind</a></dd></div></dl>'+
@@ -920,7 +896,6 @@ function buildNav(){nav.innerHTML=SECS.concat("contact").map(function(k){return'
 function setNav(k){document.documentElement.dataset.sec=k;[].forEach.call(nav.querySelectorAll("a"),function(a){a.classList.toggle("on",a.dataset.k===k)})}
 function show(v){for(var k in V)V[k].hidden=k!==v}
 
-/* ---------- Ressources ---------- */
 var RS_DIRS=["ressources/","Ressources/","RESSOURCES/","ressources/photos/","evers/Ressources/","evers/ressources/"],RS_EXT=["jpeg","jpg","JPEG","JPG","png","PNG","webp","WEBP","gif","GIF","avif","svg"];
 function rsView(){return'<section class="ev rs">'+carPhotos(lang==="fr"?"Ressources":"Resources")+'</section>'}
 function rsLoad(){var r=document.querySelector(".r-photos");if(!r)return;var z=r.querySelector(".zone"),tok=r.__tok=(r.__tok||0)+1,c=[];
@@ -932,7 +907,6 @@ var dir=h[1];
 (function page(n,miss){if(r.__tok!==tok||n>80||miss>=3)return;
 firstOf(RS_EXT.map(function(x){return[dir+n+"."+x]}),function(f){if(r.__tok!==tok)return;if(f){add(f[0],n);page(n+1,0)}else page(n+1,miss+1)})})(1,0)})}
 
-/* ---------- Pages projet : outils communs (Sant'Andrea, Don Bosco, Evers) ---------- */
 const PG=(()=>{
 const EXT=["jpg","png","jpeg","webp","JPG","PNG","JPEG"];
 const q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1108,7 +1082,6 @@ const header=(p,e)=>`<section class="ev sa"><h1 class="ev-title"><span>${p.name.
 
 return{EXT,q,qa,reduced,mob,maxCols,cpx,wait,probe,firstHit,ratio,newImg,source,mesurer,cadrer,poser,cadrerTout,textRows,hero,carousel,figures,booklet,bookMarkup,tiles,loupe,arw,carMarkup,header}})();
 
-/* ---------- Sant'Andrea ---------- */
 var SA_TXT={
 fr:["Ancienne île à vocation militaire de la lagune de Venise, Sant’Andrea cherche aujourd’hui une seconde vie. Le programme n’étant pas imposé, il s’est construit à partir de l’existant et des ressources présentes, après un relevé précis et une lecture technique du bâti. L’île devient une école ouverte où l’on apprend, s’exerce et travaille avec cinq professionnels, en séjournant deux à trois semaines sur un patrimoine réel, à l’échelle 1:1.",
 "La caserne en est le cœur : hébergement principal et première étape de cet apprentissage par le faire. Les techniques y sont résumées et visibles, avec des réseaux apparents, la récupération des eaux de douche pour les toilettes et des besoins en eau et en électricité dimensionnés pour quinze personnes. Elle se module selon les saisons : l’été, ventilation traversante et inertie des murs; l’hiver, la vie se resserre autour d’un foyer central, avec réserve et grande chambre collective à l’étage.",
@@ -1203,7 +1176,6 @@ return{view,init,tiles:()=>PG.tiles(SRC,"#p/SantAndrea","Sant'Andrea")}})();
 function saView(p){return SAX.view(p)}
 function saInit(){SAX.init()}
 
-/* ---------- Don Bosco ---------- */
 var DB_TXT={
 fr:["L’école Don Bosco fait de la cour de récréation son espace central : les enfants s’y dépensent, y circulent et y apprennent à vivre ensemble. Le projet part de la cour des maternelles et des constats du relevé habité : des accès inégaux aux classes, une cour trop petite où courir est interdit dès 15h30, des sanitaires insuffisants et trop peu de zones couvertes.",
 "Les accès sont repensés. Un nouveau couloir remplace l’escalier existant et se prolonge par un préau-terrasse. Celui-ci crée une entrée directe sur la cour, agrandit la cour des maternelles, couvre une partie de celle des primaires et relie le bâtiment en L par une coursive. L’escalier est déplacé dans le couloir principal et élargi. L’entrée de la cour passe côté parking, sous un grand préau qui accueille les parents et répartit les flux.",
@@ -1281,7 +1253,6 @@ return{view,init,tiles:()=>PG.tiles(SRC,"#p/DonBosco","Don Bosco")}})();
 function dbView(p){return DBX.view(p)}
 function dbInit(){DBX.init()}
 
-/* ---------- Oupeye ---------- */
 var OU_TXT={
 fr:["Le projet se situe à Oupeye, dans la région de Liège, et s’inscrit dans une réflexion territoriale sur le fonctionnement des infrastructures liées à l’eau, comme les bassins d’orage, dans une région de plus en plus menacée par les inondations. Il s’appuie sur des visites de terrain, des échanges avec les habitants et les autorités locales, et sur l’analyse du rôle des nombreux bassins d’orage de la commune. Son fil conducteur est la « solidarité hydraulique » : l’eau est vue comme une opportunité pour repenser le territoire, à la fois sur le plan technique, social, culturel et paysager.",
 "Vivegnis se trouve en fond de vallée, avec un relief prononcé et des sols de plus en plus artificialisés. Village agricole jusqu’au XIXᵉ siècle, il forme aujourd’hui un patchwork urbain : anciens quartiers ouvriers en aval, lotissements récents en amont. Le parc industriel des Hauts-Sarts, très imperméabilisé, accélère le ruissellement, tandis que les égouts anciens et unitaires saturent. Le bassin d’orage de la rue Pierre Blanche, construit en 1970, atteint ses limites, et le relief accentue les différences sociales entre l’amont et l’aval. Le changement climatique, avec des pluies plus violentes entrecoupées de sécheresses, augmente encore la pression.",
@@ -1492,5 +1463,5 @@ document.documentElement.lang=lang;
 buildNav();labels();u();route();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){u()});
 </script>
-<script>document.addEventListener("touchstart",function(){},{passive:true})</script></body>
+<script>document.addEventListener("touchstart",function(){},{passive:true});document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="IMG")e.target.classList.add("ld")},true)</script></body>
 </html>
