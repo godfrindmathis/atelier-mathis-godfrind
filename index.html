@@ -438,6 +438,17 @@ main{position:relative;z-index:0}
 :root[data-sec="photos"] .grid .tile{height:calc(var(--c)*10)}
 :root[data-sec="photos"] .grid .cap{height:calc(var(--c)*2);flex-wrap:wrap;align-content:flex-start}
 }
+</style>
+<style id="tap-hint">
+.cap-go{display:none}
+.tile{-webkit-tap-highlight-color:transparent}
+@media (hover:none),(max-width:700px){
+:root[data-sec="projets"] .cap-m,:root[data-sec="workshop"] .cap-m{display:none}
+:root[data-sec="projets"] .cap-go,:root[data-sec="workshop"] .cap-go{display:inline;color:var(--blue)}
+:root[data-sec="projets"] .tile::after,:root[data-sec="workshop"] .tile::after{content:"";position:absolute;right:calc(var(--c)*.5);bottom:calc(var(--c)*.5);width:var(--c);height:var(--c);border-radius:50%;background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/54% no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:2;pointer-events:none;transition:transform .15s ease,background-color .15s ease}
+:root[data-sec="projets"] .tile:active .im,:root[data-sec="workshop"] .tile:active .im{filter:brightness(.78);transition:filter .12s ease .06s}
+:root[data-sec="projets"] .tile:active::after,:root[data-sec="workshop"] .tile:active::after{transform:scale(.88);background-color:#fff}
+}
 </style></head>
 <body>
 <div id="xh" aria-hidden="true"><i></i><i></i></div>
@@ -649,10 +660,10 @@ ressources:[P("Ressource1","Ressource – titre","Resource – title",""),P("Res
 photos:[P("Photo1","Photo – légende","Photo – caption",""),P("Photo2","Photo – légende","Photo – caption",""),P("Photo3","Photo – légende","Photo – caption",""),P("Photo4","Photo – légende","Photo – caption","")]};
 var SECS=["projets","workshop","ressources","photos"];
 var UI={
-fr:{sub:"Étudiant en Master 2 architecture",uni:"Université de Liège, Belgique",projets:"projets",workshop:"workshop",ressources:"ressources",photos:"photos",contact:"contact",
+fr:{go:"Voir le projet →",sub:"Étudiant en Master 2 architecture",uni:"Université de Liège, Belgique",projets:"projets",workshop:"workshop",ressources:"ressources",photos:"photos",contact:"contact",
 scale:"éch.",fig:"fig.",plan:"plan",section:"coupe",year:"Année",place:"Lieu",area:"Surface",prog:"Programme",mat:"Matériaux",studio:"Atelier",wk:"Workshop",authors:"Auteurs",prev:"Précédent",next:"Suivant",
 plan200:"Plan d’implantation 1/200",plansAlt:"Plans",techAlt:"Coupes techniques",cutAlt:"Coupes",elevAlt:"Élévations",photoAlt:"Photos de la maquette",page:"page",facB:"Façade avant",facA:"Façade après",maqAlt:"Maquette",axoAlt:"Axonométrie",schAlt:"Schéma",freAlt:"Fresque",wkAlt:"Kioske – photo d’ouverture",wkPh:"Kioske – photos",wkBook:"Mode d’emploi",vidMont:"Montage – time-lapse",vidDemo:"Démontage – time-lapse",play:"Lancer la vidéo",pause:"Mettre en pause",reveal:"Révéler la façade après : faire glisser",cintro:"Pour toute question ou prise de contact :",cmail:"E-mail",ctel:"Téléphone",toLight:"Clair",toDark:"Sombre",other:"EN",altLang:"Switch to English",altTheme:"Changer de thème"},
-en:{sub:"Master’s student in architecture",uni:"University of Liège, Belgium",projets:"projects",workshop:"workshop",ressources:"resources",photos:"photos",contact:"contact",
+en:{go:"View project →",sub:"Master’s student in architecture",uni:"University of Liège, Belgium",projets:"projects",workshop:"workshop",ressources:"resources",photos:"photos",contact:"contact",
 scale:"scale",fig:"fig.",plan:"plan",section:"section",year:"Year",place:"Location",area:"Area",prog:"Programme",mat:"Materials",studio:"Studio",wk:"Workshop",authors:"Authors",prev:"Previous",next:"Next",
 plan200:"Site plan 1:200",plansAlt:"Plans",techAlt:"Technical sections",cutAlt:"Sections",elevAlt:"Elevations",photoAlt:"Model photographs",page:"page",facB:"Façade before",facA:"Façade after",maqAlt:"Model",axoAlt:"Axonometric drawing",schAlt:"Diagram",freAlt:"Frieze",wkAlt:"Kiosk – opening photograph",wkPh:"Kiosk – photographs",wkBook:"User manual",vidMont:"Assembly – time-lapse",vidDemo:"Disassembly – time-lapse",play:"Play video",pause:"Pause video",reveal:"Reveal the façade after: drag",cintro:"For any question or to get in touch:",cmail:"Email",ctel:"Phone",toLight:"Light",toDark:"Dark",other:"FR",altLang:"Passer en français",altTheme:"Change theme"}};
 function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
@@ -674,7 +685,7 @@ function layer(src,alt,seed){return src?'<img src="'+src+'" alt="'+alt+'" decodi
 var ALL=[];SECS.forEach(function(k){DATA[k].forEach(function(p,i){p.sec=k;p.n=i+1;p.seed=ALL.length*3+1;ALL.push(p)})});
 function fig(p){
 var d=tx(p.d),sh=tx(p.sh)||d;
-return '<figure class="fig rv" style="--d:'+((p.n-1)%4*70)+'ms"><a class="tile" href="#p/'+p.id+'" aria-label="'+d+'"><div class="im a">'+layer(p.img,d,p.seed)+'</div><div class="im b">'+layer(p.img2||p.img,d,p.img2?p.seed+1:p.seed+100)+'</div><span class="txt">'+lab(p)+'<br>'+sh+'</span></a><figcaption class="cap"><span>'+lab(p)+'</span><span>'+meta(p)+'</span></figcaption></figure>'}
+return '<figure class="fig rv" style="--d:'+((p.n-1)%4*70)+'ms"><a class="tile" href="#p/'+p.id+'" aria-label="'+d+'"><div class="im a">'+layer(p.img,d,p.seed)+'</div><div class="im b">'+layer(p.img2||p.img,d,p.img2?p.seed+1:p.seed+100)+'</div><span class="txt">'+lab(p)+'<br>'+sh+'</span></a><figcaption class="cap"><span>'+lab(p)+'</span><span class="cap-m">'+meta(p)+'</span><span class="cap-go">'+t("go")+'</span></figcaption></figure>'}
 function buildHome(sec){
 V.home.innerHTML='<div class="grid">'+DATA[sec].map(fig).join("")+'</div>';
 [].forEach.call(V.home.querySelectorAll(".tile"),function(a){var tt=a.querySelector(".txt");
@@ -1385,7 +1396,7 @@ addEventListener("hashchange",route);
 var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.06,rootMargin:"0px 0px -3% 0px"}):null;
 function observe(){[].forEach.call(document.querySelectorAll(".rv:not(.in)"),function(el){el.classList.add("in")})}
 function alignHeader(){var h=document.getElementById("hd"),m=document.getElementById("mn"),c=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--c"));if(!c)return;
-m.style.marginTop="0px";var H=h.offsetHeight,n=Math.ceil((H-1)/c)+1;m.style.marginTop=(n*c-H)+"px"}
+h.style.height="";m.style.marginTop="0px";var H=h.offsetHeight,k=Math.max(1,Math.ceil((H-.5)/c));h.style.height=(k*c)+"px";m.style.marginTop=c+"px"}
 function u(){var d=document.documentElement;d.style.setProperty("--c",d.clientWidth/parseFloat(getComputedStyle(d).getPropertyValue("--n"))+"px");alignHeader();fitText()}
 addEventListener("resize",u);
 var bL=document.getElementById("bLang"),bT=document.getElementById("bTheme")||document.createElement("button"),mq=matchMedia("(prefers-color-scheme: dark)");
@@ -1416,5 +1427,5 @@ document.documentElement.lang=lang;
 buildNav();labels();u();route();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){u()});
 </script>
-</body>
+<script>document.addEventListener("touchstart",function(){},{passive:true})</script></body>
 </html>
