@@ -483,55 +483,7 @@ body{width:calc(var(--c)*var(--n));box-sizing:border-box}
 .pnext:active .pn-t{opacity:.6}
 .pnext:focus-visible{outline:1px solid var(--blue);outline-offset:4px}
 @media (min-width:701px){.pn-l{font-size:12.5px}}
-</style><meta name="amg-version" content="2026-11-30-adventor"><style id="maj-photos">
-.cap{border-top-color:transparent}
-.cap::before,.cap::after{left:0;right:0;width:auto;pointer-events:none}
-.cap::before{top:-1px;height:1px;transform-origin:0 50%;background:var(--line)}
-.cap::after{top:-4px;height:7px;background:linear-gradient(var(--line),var(--line)) 0 0/1px 7px no-repeat,linear-gradient(var(--line),var(--line)) 100% 0/1px 7px no-repeat}
-.js-cote .cap::before{transform:scaleX(0);transition:transform .9s cubic-bezier(.65,0,.35,1) var(--cd,0ms)}
-.js-cote .cap::after{opacity:0;transition:opacity .4s ease calc(var(--cd,0ms) + .55s)}
-.js-cote .cap.dr::before{transform:none}
-.js-cote .cap.dr::after{opacity:1}
-.bk-n{font-size:max(12px,calc(var(--c)*.19));color:var(--ink)}
-.bk-n:empty{display:none}
-.ev-roul .bk-n{top:auto;left:auto;right:calc(var(--c)*.12);bottom:calc(var(--c)*.12);padding:4px 8px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;z-index:3}
-.ev-roul.r-photos .bk-n{right:calc(var(--c)*1.12)}
-.cue{position:absolute;left:50%;bottom:calc(var(--c)*.12);transform:translateX(-50%);padding:5px 11px;background:rgba(0,0,0,.66);color:#fff;font-size:12px;line-height:1.2;letter-spacing:.04em;white-space:nowrap;pointer-events:none;z-index:4;opacity:1;transition:opacity .5s ease}
-.cue.gone{opacity:0}
-.cue-on>.next svg{animation:cuenudge 1.8s ease-in-out infinite}
-@keyframes cuenudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
-.ev-roul .arw,.bk-arw{box-shadow:0 0 0 1px rgba(255,255,255,.55)}
-:root{--vh:100vh}
-@supports (height:100svh){:root{--vh:100svh}}
-@media (min-width:701px){
-.phr{--ph:min(calc(var(--c)*6*16/9),max(240px,calc(var(--vh) - var(--c)*2.6)));height:var(--ph)}
-.phr .phr-strip{--sw:calc(var(--ph)*9/16)}
-.wk-rl{height:min(calc(var(--c)*8),max(240px,calc(var(--vh) - var(--c)*2.6)))}
-.ev-roul.r-photos .zone{height:min(100%,max(240px,calc(var(--vh) - var(--c)*2.6)));align-self:center}
-.sa-car-win{height:min(calc(var(--c)*var(--h,8)),max(240px,calc(var(--vh) - var(--c)*2.6)))}
-}
-@media (prefers-reduced-motion:reduce){.js-cote .cap::before{transform:none;transition:none}.js-cote .cap::after{opacity:1;transition:none}.cue-on>.next svg{animation:none}}
-</style>
-<script>(function(){
-var seen=new WeakSet(),seenC=new WeakSet(),io=null;
-function cueText(){var en=typeof lang!=="undefined"&&lang==="en",touch=matchMedia("(hover:none)").matches;
-return touch?(en?"Swipe to see more":"Glisser pour voir la suite"):(en?"Click ← → to see more":"Cliquer sur ← → pour voir la suite")}
-function addCue(c){var nx=c.querySelector(".next");if(!nx||!nx.offsetWidth)return;seenC.add(c);
-var el=document.createElement("span");el.className="cue";el.setAttribute("aria-hidden","true");el.textContent=cueText();c.appendChild(el);c.classList.add("cue-on");
-var evs=["pointerdown","keydown","touchstart","wheel"];
-var off=function(){c.classList.remove("cue-on");el.classList.add("gone");setTimeout(function(){el.remove()},600);evs.forEach(function(n){c.removeEventListener(n,off)})};
-evs.forEach(function(n){c.addEventListener(n,off,{passive:true})})}
-function scan(){
-if(io){var l=document.querySelectorAll(".cap:not(.dr)");for(var i=0;i<l.length;i++){if(!seen.has(l[i])){seen.add(l[i]);io.observe(l[i])}}}
-var cs=document.querySelectorAll(".ev-roul,.wk-rl,.phr,.sa-car");for(var k=0;k<cs.length;k++){if(!seenC.has(cs[k]))addCue(cs[k])}}
-if("IntersectionObserver" in window){
-io=new IntersectionObserver(function(es){var n=0;es.forEach(function(en){if(en.isIntersecting){en.target.style.setProperty("--cd",Math.min(n++,6)*70+"ms");en.target.classList.add("dr");io.unobserve(en.target)}})},{threshold:.2});
-document.documentElement.classList.add("js-cote")}
-window.addEventListener("load",function(){scan();setInterval(scan,1200)});
-window.addEventListener("hashchange",function(){setTimeout(scan,150)})
-})();
-</script>
-</head>
+</style><meta name="amg-version" content="2026-11-30-adventor"></head>
 <body>
 <div id="xh" aria-hidden="true"><i></i><i></i></div>
 <header id="hd">
@@ -776,9 +728,9 @@ var ARW_L='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 L6 12 L15 
 var ARW_LR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 L3 12 L9 18 M15 6 L21 12 L15 18"/></svg>';
 function car(cls,imgs,label){
 var sl=imgs.map(function(s,i){return'<img class="sl'+(i?'':' on')+'" src="'+s+'" alt="'+label+' '+(i+1)+'/'+imgs.length+'" decoding="async" draggable="false">'}).join("");
-return'<div class="ev-roul '+cls+'" tabindex="0" role="group" aria-roledescription="carousel" aria-label="'+label+'">'+sl+'<button class="arw prev" type="button" aria-label="'+t("prev")+'">'+ARW_L+'</button><button class="arw next" type="button" aria-label="'+t("next")+'">'+ARW_R+'</button><div class="bk-n" aria-live="polite"></div></div>'}
+return'<div class="ev-roul '+cls+'" tabindex="0" role="group" aria-roledescription="carousel" aria-label="'+label+'">'+sl+'<button class="arw prev" type="button" aria-label="'+t("prev")+'">'+ARW_L+'</button><button class="arw next" type="button" aria-label="'+t("next")+'">'+ARW_R+'</button></div>'}
 function carPhotos(label){
-return'<div class="ev-roul r-photos" tabindex="0" role="group" aria-roledescription="carousel" aria-label="'+label+'"><button class="arw prev" type="button" aria-label="'+t("prev")+'">'+ARW_L+'</button><div class="zone"></div><button class="arw next" type="button" aria-label="'+t("next")+'">'+ARW_R+'</button><div class="bk-n" aria-live="polite"></div></div>'}
+return'<div class="ev-roul r-photos" tabindex="0" role="group" aria-roledescription="carousel" aria-label="'+label+'"><button class="arw prev" type="button" aria-label="'+t("prev")+'">'+ARW_L+'</button><div class="zone"></div><button class="arw next" type="button" aria-label="'+t("next")+'">'+ARW_R+'</button></div>'}
 function bookInner(){return'<div class="bk-pg bk-l empty"><img alt="" decoding="async" draggable="false"></div><div class="bk-pg bk-r empty"><img alt="" decoding="async" draggable="false"></div><button class="bk-arw prev off" type="button" aria-label="'+t("prev")+'">'+ARW_L+'</button><button class="bk-arw next" type="button" aria-label="'+t("next")+'">'+ARW_R+'</button><div class="bk-n" aria-live="polite"></div>'}
 function bookHTML(b,i){return'<div class="ev-book '+b.cls+'" data-b="'+i+'" tabindex="0" role="group" aria-roledescription="carousel" aria-label="'+b.label+'">'+bookInner()+'</div>'}
 function txtHTML(){var x=EVTXT[lang];return'<div class="ev-txt">'+x.p.map(function(s){return'<p>'+s+'</p>'}).join("")+'<ul>'+x.ul.map(function(s){return'<li>'+s+'</li>'}).join("")+'</ul></div>'}
@@ -851,13 +803,11 @@ if(h<=target)lo=mid;else hi=mid}
 tx.style.fontSize=lo+"px"}
 var HOV=null;
 function bindCar(r){
-var i=0,x0=null,nn=r.querySelector(".bk-n");
-function cnt(){if(!nn)return;var L=r.querySelectorAll(".sl").length;nn.textContent=L>1?(i+1)+" / "+L:""}
-if(window.MutationObserver)new MutationObserver(cnt).observe(r,{childList:true,subtree:true});cnt();
+var i=0,x0=null;
 function S(){return r.querySelectorAll(".sl")}
 var anim=[],tok=0,red=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function clean(){anim.forEach(function(x){try{x.cancel()}catch(e){}});anim=[];var s=S();[].forEach.call(s,function(e,k){if(k!==i){e.style.transition="none";e.classList.remove("on")}});void r.offsetWidth;[].forEach.call(s,function(e){e.style.transition=""})}
-function go(n){var s=S(),L=s.length;if(!L)return;var j=((n%L)+L)%L;clean();if(j===i)return;var d=n>i?1:-1,a=s[i],b=s[j];i=j;cnt();
+function go(n){var s=S(),L=s.length;if(!L)return;var j=((n%L)+L)%L;clean();if(j===i)return;var d=n>i?1:-1,a=s[i],b=s[j];i=j;
 if(red||!a.animate||r.classList.contains("r-plans")||r.closest(".rs")){a.style.transition=b.style.transition="none";a.classList.remove("on");b.classList.add("on");void r.offsetWidth;a.style.transition=b.style.transition="";return}
 b.style.transition="none";b.classList.add("on");
 var o={duration:550,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"},my=++tok;
@@ -1471,7 +1421,7 @@ lab(cur());r.tabIndex=0}
 function photoDetail(idx){V.proj.innerHTML="";
 loadPH().then(function(L){var p=L[idx];if(!p||location.hash.indexOf("#ph/")!==0)return;
 V.proj.innerHTML='<section class="phw"><div class="phr" tabindex="0" role="group" aria-roledescription="carousel" aria-label="'+esc(p.city+" "+p.year)+'"><div class="phr-win"><div class="phr-strip"></div></div><button class="bk-arw prev off" type="button" aria-label="'+t("prev")+'">'+ARW_L+'</button><button class="bk-arw next off" type="button" aria-label="'+t("next")+'">'+ARW_R+'</button><div class="bk-n" aria-live="polite"></div></div></section>';
-(function(r,F){Promise.all(F.map(function(u){return fetch(u,{method:"HEAD",cache:"no-store"}).then(function(x){return x.ok},function(){return true})})).then(function(ok){var G=F.filter(function(_,i){return ok[i]});if(!document.body.contains(r))return;phRoulette(r,G.length?G:F)})})(V.proj.querySelector(".phr"),p.files);
+phRoulette(V.proj.querySelector(".phr"),p.files);
 if(L.length>1){setTimeout(armNext,0);var ni=(idx+1)%L.length,na=L[ni];V.proj.insertAdjacentHTML("beforeend",'<a class="pnext" href="#ph/'+ni+'"><span class="pn-l">'+t("nextA")+'</span><span class="pn-t">'+esc(na.city+(na.year?" "+na.year:""))+' <i>→</i></span></a>')}
 observe()})}
 function route(){
